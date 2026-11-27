@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Install Solidity deps
+        working-directory: contracts
+        run: |
+          forge install --no-git foundry-rs/forge-std
+          forge install --no-git OpenZeppelin/openzeppelin-contracts@v5.1.0
+      - name: Build and test
+        working-directory: contracts
+        run: forge build && forge test -vv
+        env:
+          FOUNDRY_PROFILE: ci
+
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1 # anvil for the e2e test
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install Solidity deps (artifacts used by e2e)
+        working-directory: contracts
+        run: |
+          forge install --no-git foundry-rs/forge-std
+          forge install --no-git OpenZeppelin/openzeppelin-contracts@v5.1.0
+          forge build
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter agentgate build && pnpm --filter agentgate-client build
+      - run: pnpm -r typecheck
+      - run: pnpm -r test
+      - run: pnpm --filter @agentgate/dashboard build

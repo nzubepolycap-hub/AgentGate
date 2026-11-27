@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+**/.next
+**/.env
+**/.env.*
+!**/.env.example
+**/*.db
+**/*.db-*
+.git
+.github
+contracts/lib
+contracts/out
+contracts/cache
+contracts/broadcast
+**/coverage

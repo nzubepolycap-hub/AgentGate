@@ -1,0 +1,15 @@
+# Automatic HTTPS for both hostnames. DNS A/AAAA records for {$DOMAIN} and api.{$DOMAIN}
+# must point at this host before first start.
+
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy dashboard:3000
+}
+
+api.{$DOMAIN} {
+	encode zstd gzip
+	# Host is preserved: the identity challenge is bound to this exact hostname.
+	reverse_proxy server:8787 {
+		header_up X-Forwarded-For {remote_host}
+	}
+}

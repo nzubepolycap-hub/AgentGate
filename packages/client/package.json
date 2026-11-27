@@ -1,0 +1,27 @@
+{
+  "name": "agentgate-client",
+  "version": "0.1.0",
+  "description": "Agent-side SDK: present an Agent ID, sign AgentGate challenges and pay x402 invoices automatically, within hard spend limits.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist"],
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "engines": { "node": ">=22.13" },
+  "dependencies": {
+    "agentgate": "workspace:*",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "hono": "^4.6.0",
+    "tsup": "^8.3.5",
+    "typescript": "~5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

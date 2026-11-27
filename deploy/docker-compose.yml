@@ -1,0 +1,56 @@
+# Production stack: Caddy (automatic HTTPS) -> dashboard + API.
+#   cp deploy/.env.example deploy/.env   # then edit; never commit it
+#   docker compose --env-file deploy/.env -f deploy/docker-compose.yml up -d --build
+name: agentgate
+
+services:
+  server:
+    build:
+      context: ..
+      dockerfile: apps/server/Dockerfile
+    restart: unless-stopped
+    env_file: ./server.env
+    environment:
+      PORT: "8787"
+      DB_PATH: /data/agentgate.db
+      TRUST_PROXY: "true" # behind Caddy only
+      GATEWAY_DOMAIN: api.${DOMAIN}
+      CORS_ORIGINS: https://${DOMAIN}
+    volumes:
+      - agentgate-data:/data
+    expose: ["8787"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  dashboard:
+    build:
+      context: ..
+      dockerfile: apps/dashboard/Dockerfile
+      args:
+        NEXT_PUBLIC_AGENTGATE_API: https://api.${DOMAIN}
+        NEXT_PUBLIC_TOKEN_DECIMALS: ${TOKEN_DECIMALS:-6}
+    restart: unless-stopped
+    expose: ["3000"]
+    read_only: true
+    tmpfs: ["/tmp", "/app/apps/dashboard/.next/cache"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [server, dashboard]
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  agentgate-data:
+  caddy-data:
+  caddy-config:

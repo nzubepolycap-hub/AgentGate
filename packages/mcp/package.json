@@ -1,0 +1,30 @@
+{
+  "name": "agentgate-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that lets Claude (or any MCP client) call AgentGate-protected APIs: presents the agent's Agent ID and pays x402 invoices within hard spend limits.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "agentgate-mcp": "./dist/bin.js" },
+  "files": ["dist"],
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "engines": { "node": ">=22.13" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "agentgate-client": "workspace:*",
+    "viem": "^2.21.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "agentgate": "workspace:*",
+    "hono": "^4.6.0",
+    "tsup": "^8.3.5",
+    "typescript": "~5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

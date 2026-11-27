@@ -1,0 +1,42 @@
+{
+  "name": "agentgate",
+  "version": "0.1.0",
+  "description": "Know-Your-Agent middleware: Agent ID verification, reputation tiers and x402 pricing for Express, Hono and any fetch-style server.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./protocol": { "types": "./dist/protocol.d.ts", "import": "./dist/protocol.js" },
+    "./express": { "types": "./dist/express.d.ts", "import": "./dist/express.js" },
+    "./hono": { "types": "./dist/hono.d.ts", "import": "./dist/hono.js" },
+    "./sqlite": { "types": "./dist/sqlite.d.ts", "import": "./dist/sqlite.js" }
+  },
+  "scripts": {
+    "build": "tsup && node scripts-postbuild.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "engines": { "node": ">=22.13" },
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "peerDependencies": {
+    "express": "^4.18.0 || ^5.0.0",
+    "hono": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "express": { "optional": true },
+    "hono": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "express": "^5.1.0",
+    "hono": "^4.6.0",
+    "tsup": "^8.3.5",
+    "typescript": "~5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

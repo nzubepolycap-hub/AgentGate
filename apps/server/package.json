@@ -1,0 +1,36 @@
+{
+  "name": "@agentgate/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsup",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "gen-secrets": "tsx scripts/gen-secrets.ts",
+    "smoke": "tsx scripts/smoke.ts",
+    "sandbox": "tsx scripts/sandbox.ts",
+    "real": "tsx scripts/preflight.ts --quiet && tsup && node --env-file=../../deploy/server.env dist/main.js",
+    "preflight": "tsx scripts/preflight.ts"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.0",
+    "agentgate": "workspace:*",
+    "hono": "^4.6.0",
+    "viem": "^2.21.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "agentgate-client": "workspace:*",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.0",
+    "typescript": "~5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

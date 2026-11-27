@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.next/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+coverage/
+.DS_Store
+deploy/server.env
+deploy/.env
+*.env
+!*.env.example
+
+# Solidity dependencies are installed, not committed (see README / CI)
+contracts/lib/
